@@ -512,8 +512,12 @@ footer {
     }
 
     .menu-item {
-        align-items: center; /* Alinea verticalmente el texto y el precio */
-    }
+    display: flex;
+    align-items: center; /* Alineación vertical */
+    justify-content: space-between;
+    width: 100%;
+    overflow: hidden; /* Evita que cualquier elemento hijo se desborde */
+}
 
     .item-name {
         font-size: 0.9rem;
@@ -521,7 +525,13 @@ footer {
     }
 
     .item-dots {
-        margin: 0 12px; /* Reduce la línea punteada para dar más espacio a los textos */
+    flex-grow: 1;
+    flex-shrink: 1; /* Permite que la línea se encoja en pantallas chicas */
+    min-width: 5px; /* Evita que desaparezca del todo, pero deja que sea muy pequeña */
+    height: 1px;
+    background: linear-gradient(to right, rgba(197, 168, 128, 0.2) 0%, rgba(197, 168, 128, 0.05) 100%);
+    margin: 0 10px; /* Reducimos el margen lateral de 20px a 10px para ganar espacio en móvil */
+    align-self: center;
     }
 
     .item-price {
